@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bola's Kitchen | Home-Style Food</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --royal-blue: #2a4b8c; --gold: #d4af37; --light-gold: #f4e9c9; --white: #ffffff; --off-white: #f9f9f9; --gray: #777777; --dark-gray: #333333; --light-gray: #f0f0f0; --shadow: rgba(0, 0, 0, 0.1); --transition: all 0.3s ease; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; color: var(--dark-gray); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.3; color: var(--royal-blue); }
+        section { padding: 80px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; position: relative; }
+        .section-title h2 { font-size: 2.5rem; display: inline-block; padding-bottom: 15px; }
+        .section-title h2::after { content: ''; position: absolute; width: 70px; height: 3px; background-color: var(--gold); bottom: 0; left: 50%; transform: translateX(-50%); }
+        .btn { display: inline-block; background-color: var(--gold); color: var(--dark-gray); padding: 14px 30px; border-radius: 30px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); font-size: 1rem; }
+        .btn:hover { background-color: #c19b2e; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4); }
+        .btn-large { padding: 18px 40px; font-size: 1.2rem; }
+        .btn-whatsapp { background-color: #25D366; color: white; }
+        .btn-whatsapp:hover { background-color: #1da851; }
+        nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 10px var(--shadow); transition: var(--transition); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--royal-blue); text-decoration: none; display: flex; align-items: center; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { text-decoration: none; color: var(--dark-gray); font-weight: 500; transition: var(--transition); position: relative; }
+        .nav-links a:hover { color: var(--royal-blue); }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; background-color: var(--gold); left: 0; bottom: -5px; transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--royal-blue); }
+        #home { padding-top: 140px; background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), url('hero.jpg'); background-size: cover; background-position: center; min-height: 100vh; display: flex; align-items: center; text-align: center; }
+        .hero-content { max-width: 800px; margin: 0 auto; opacity: 0; transform: translateY(20px); animation: fadeInUp 1s forwards 0.3s; }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 20px; color: var(--royal-blue); }
+        .hero-content p { font-size: 1.2rem; color: var(--gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        #about { background-color: var(--off-white); }
+        .about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow); opacity: 0; transform: translateX(-20px); transition: opacity 0.8s, transform 0.8s; }
+        .about-image img { width: 100%; height: auto; display: block; transition: var(--transition); }
+        .about-image:hover img { transform: scale(1.05); }
+        .about-content { opacity: 0; transform: translateX(20px); transition: opacity 0.8s, transform 0.8s; }
+        .about-content h2 { font-size: 2.2rem; margin-bottom: 25px; }
+        .about-content p { margin-bottom: 20px; color: var(--gray); }
+        .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+        .value-item { text-align: center; padding: 20px 15px; border-radius: 8px; background-color: var(--white); box-shadow: 0 5px 15px var(--shadow); transition: var(--transition); }
+        .value-item:hover { transform: translateY(-10px); box-shadow: 0 10px 25px var(--shadow); }
+        .value-item i { font-size: 2rem; color: var(--gold); margin-bottom: 15px; }
+        .value-item h4 { font-size: 1.1rem; margin-bottom: 10px; }
+        #menu { background-color: var(--white); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+        .menu-item { background-color: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px var(--shadow); transition: var(--transition); opacity: 0; transform: translateY(30px); }
+        .menu-item:hover { transform: translateY(-10px); box-shadow: 0 15px 30px var(--shadow); }
+        .menu-item-image { height: 200px; overflow: hidden; }
+        .menu-item-image img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .menu-item:hover .menu-item-image img { transform: scale(1.1); }
+        .menu-item-content { padding: 25px; }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .menu-item-header h3 { font-size: 1.4rem; color: var(--royal-blue); }
+        .price { font-weight: 700; color: var(--gold); font-size: 1.3rem; }
+        .menu-item p { color: var(--gray); margin-bottom: 15px; }
+        .protein-selection { margin: 15px 0; }
+        .protein-selection label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--royal-blue); }
+        .protein-options { display: flex; flex-wrap: wrap; gap: 10px; }
+        .protein-options label { display: flex; align-items: center; gap: 5px; background-color: var(--light-gray); padding: 8px 12px; border-radius: 20px; font-size: 0.9rem; cursor: pointer; transition: var(--transition); color: var(--dark-gray); }
+        .protein-options label:hover { background-color: var(--light-gold); }
+        .protein-options input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; }
+        .quantity-selector { margin: 15px 0; }
+        .quantity-selector label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--royal-blue); }
+        .qty-input { width: 80px; padding: 10px; border: 2px solid var(--light-gray); border-radius: 8px; font-size: 1rem; font-weight: 600; color: var(--royal-blue); }
+        .qty-input:focus { outline: none; border-color: var(--gold); }
+        .btn-order { width: 100%; margin-top: 15px; background-color: #25D366; color: white; }
+        .btn-order:hover { background-color: #1da851; }
+        #order { background-color: var(--light-gold); text-align: center; }
+        .order-container { max-width: 700px; margin: 0 auto; opacity: 0; transform: translateY(30px); }
+        .order-steps { display: flex; justify-content: space-between; margin: 50px 0; position: relative; }
+        .order-steps::before { content: ''; position: absolute; top: 30px; left: 10%; width: 80%; height: 2px; background-color: var(--gold); z-index: 1; }
+        .step { position: relative; z-index: 2; background-color: var(--light-gold); padding: 0 15px; }
+        .step-icon { width: 60px; height: 60px; background-color: var(--gold); color: var(--dark-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.5rem; }
+        .step h4 { margin-bottom: 10px; font-size: 1.2rem; }
+        .order-actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; }
+        #contact { background-color: var(--off-white); }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 900px; margin: 0 auto; }
+        .contact-info { text-align: center; }
+        .contact-icon { width: 70px; height: 70px; background-color: var(--white); color: var(--royal-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem; box-shadow: 0 5px 15px var(--shadow); }
+        .contact-info h3 { margin-bottom: 15px; }
+        .contact-info a { color: var(--gray); text-decoration: none; transition: var(--transition); display: block; margin-bottom: 10px; }
+        .contact-info a:hover { color: var(--royal-blue); }
+        .social-icons { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+        .social-icons a { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: var(--white); color: var(--royal-blue); border-radius: 50%; font-size: 1.2rem; transition: var(--transition); box-shadow: 0 3px 10px var(--shadow); }
+        .social-icons a:hover { background-color: var(--royal-blue); color: var(--white); transform: translateY(-5px); }
+        footer { background-color: var(--royal-blue); color: var(--white); padding: 40px 20px; text-align: center; }
+        .footer-content { max-width: 1200px; margin: 0 auto; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px; }
+        .footer-logo span { color: var(--gold); }
+        .copyright { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 992px) { .about-container { grid-template-columns: 1fr; gap: 40px; } .about-image, .about-content { transform: translateY(20px); } .hero-content h1 { font-size: 2.8rem; } .section-title h2 { font-size: 2.2rem; } }
+        @media (max-width: 768px) { .hamburger { display: block; } .nav-links { position: fixed; top: 80px; left: 0; width: 100%; background-color: var(--white); flex-direction: column; align-items: center; padding: 20px 0; box-shadow: 0 10px 20px var(--shadow); transform: translateY(-100%); opacity: 0; transition: var(--transition); z-index: 999; } .nav-links.active { transform: translateY(0); opacity: 1; } .nav-links li { margin: 15px 0; } .hero-content h1 { font-size: 2.4rem; } .section-title h2 { font-size: 2rem; } .values { grid-template-columns: 1fr; gap: 15px; } .order-steps { flex-direction: column; gap: 40px; } .order-steps::before { display: none; } .order-actions { flex-direction: column; align-items: center; } .btn { width: 100%; max-width: 300px; } }
+        @media (max-width: 480px) { section { padding: 60px 15px; } .hero-content h1 { font-size: 2rem; } .hero-content p { font-size: 1rem; } .section-title h2 { font-size: 1.8rem; } .menu-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Bola's<span>Kitchen</span></a>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bola's Kitchen</h1>
+                <p>Delicious home-style meals cooked with love, using the finest ingredients. Experience the taste of homemade goodness delivered right to your door.</p>
+                <a href="#order" class="btn btn-large">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="order">
+        <div class="container">
+            <div class="section-title"><h2>Order Now</h2></div>
+            <div class="order-container">
+                <p>Getting your favorite home-style meal is just a few clicks away. Order via WhatsApp or call us directly!</p>
+                <div class="order-steps">
+                    <div class="step"><div class="step-icon">1</div><h4>Choose Your Meal</h4><p>Browse our delicious menu above</p></div>
+                    <div class="step"><div class="step-icon">2</div><h4>Send WhatsApp Message</h4><p>Let us know what you'd like to order</p></div>
+                    <div class="step"><div class="step-icon">3</div><h4>Confirm & Enjoy</h4><p>We'll confirm your order and delivery time</p></div>
+                </div>
+                <div class="order-actions">
+                    <a href="https://wa.me/2349075033255?text=Hello%20Bola's%20Kitchen,%20I'd%20like%20to%20place%20an%20order" class="btn btn-whatsapp btn-large" target="_blank"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    <a href="tel:+2349075033255" class="btn btn-large"><i class="fas fa-phone"></i> Call to Order: 0907 503 3255</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="container">
+            <div class="section-title"><h2>Our Menu</h2></div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="smallchops.jpg" alt="Small Chops"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Small Chops</h3><div class="price">₦20,000</div></div>
+                        <p>Assorted finger foods including spring rolls, samosas, puff puff, and more. Perfect for parties and events.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-smallchops" value="Chicken"> Chicken</label><label><input type="checkbox" name="protein-smallchops" value="Beef"> Beef</label><label><input type="checkbox" name="protein-smallchops" value="Fish"> Fish</label><label><input type="checkbox" name="protein-smallchops" value="Shrimp"> Shrimp</label><label><input type="checkbox" name="protein-smallchops" value="Turkey"> Turkey</label><label><input type="checkbox" name="protein-smallchops" value="Goat Meat"> Goat Meat</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Small Chops', 20000, 'smallchops')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="meetpie.jpg" alt="Meat Pie"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Meat Pie</h3><div class="price">₦1,500</div></div>
+                        <p>Flaky pastry filled with seasoned minced meat and vegetables. A classic Nigerian snack.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-meatpie" value="Chicken"> Chicken</label><label><input type="checkbox" name="protein-meatpie" value="Beef"> Beef</label><label><input type="checkbox" name="protein-meatpie" value="Fish"> Fish</label><label><input type="checkbox" name="protein-meatpie" value="Shrimp"> Shrimp</label><label><input type="checkbox" name="protein-meatpie" value="Turkey"> Turkey</label><label><input type="checkbox" name="protein-meatpie" value="Goat Meat"> Goat Meat</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Meat Pie', 1500, 'meatpie')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="doughnut.jpg" alt="Doughnuts"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Doughnuts</h3><div class="price">₦1,000</div></div>
+                        <p>Sweet, fluffy doughnuts coated with sugar. Perfect for snacking and parties.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-doughnuts" value="None"> No Protein</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Doughnuts', 1000, 'doughnuts')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="puffpuff.jpg" alt="Puff Puff"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Puff Puff</h3><div class="price">₦100 each</div></div>
+                        <p>Deep-fried dough balls, soft and fluffy on the inside, golden brown on the outside.</p>
+                        <div class="quantity-selector"><label><strong>Quantity:</strong></label><input type="number" id="puffpuff-qty" min="1" value="1" class="qty-input"></div>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-puffpuff" value="None"> No Protein</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Puff Puff', 100, 'puffpuff')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="jollof.jpg" alt="Jollof Rice"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Jollof Rice with Chicken</h3><div class="price">₦3,500</div></div>
+                        <p>Flavorful rice cooked in a rich tomato stew served with perfectly grilled chicken and plantains.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-jollof" value="Chicken"> Chicken</label><label><input type="checkbox" name="protein-jollof" value="Beef"> Beef</label><label><input type="checkbox" name="protein-jollof" value="Fish"> Fish</label><label><input type="checkbox" name="protein-jollof" value="Shrimp"> Shrimp</label><label><input type="checkbox" name="protein-jollof" value="Turkey"> Turkey</label><label><input type="checkbox" name="protein-jollof" value="Goat Meat"> Goat Meat</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Jollof Rice with Chicken', 3500, 'jollof')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="eda.jpg" alt="Egusi Soup"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Egusi Soup</h3><div class="price">₦4,500</div></div>
+                        <p>Traditional melon seed soup with assorted meats, fish, and spinach, served with pounded yam or fufu.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-egusi" value="Chicken"> Chicken</label><label><input type="checkbox" name="protein-egusi" value="Beef"> Beef</label><label><input type="checkbox" name="protein-egusi" value="Fish"> Fish</label><label><input type="checkbox" name="protein-egusi" value="Shrimp"> Shrimp</label><label><input type="checkbox" name="protein-egusi" value="Turkey"> Turkey</label><label><input type="checkbox" name="protein-egusi" value="Goat Meat"> Goat Meat</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Egusi Soup', 4500, 'egusi')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="peppersoup.jpg" alt="Pepper Soup"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Pepper Soup</h3><div class="price">₦2,500</div></div>
+                        <p>Aromatic spicy broth with your choice of goat meat, chicken or fish, perfect for any occasion.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-peppersoup" value="Chicken"> Chicken</label><label><input type="checkbox" name="protein-peppersoup" value="Beef"> Beef</label><label><input type="checkbox" name="protein-peppersoup" value="Fish"> Fish</label><label><input type="checkbox" name="protein-peppersoup" value="Shrimp"> Shrimp</label><label><input type="checkbox" name="protein-peppersoup" value="Turkey"> Turkey</label><label><input type="checkbox" name="protein-peppersoup" value="Goat Meat"> Goat Meat</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Pepper Soup', 2500, 'peppersoup')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="jollof.jpg" alt="Fried Rice"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Special Fried Rice</h3><div class="price">₦3,500</div></div>
+                        <p>Fragrant fried rice with vegetables, shrimp, and your choice of chicken or beef.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-friedrice" value="Chicken"> Chicken</label><label><input type="checkbox" name="protein-friedrice" value="Beef"> Beef</label><label><input type="checkbox" name="protein-friedrice" value="Fish"> Fish</label><label><input type="checkbox" name="protein-friedrice" value="Shrimp"> Shrimp</label><label><input type="checkbox" name="protein-friedrice" value="Turkey"> Turkey</label><label><input type="checkbox" name="protein-friedrice" value="Goat Meat"> Goat Meat</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Special Fried Rice', 3500, 'friedrice')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="moi moi.jpg" alt="Moi Moi"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Moi Moi</h3><div class="price">₦1,500</div></div>
+                        <p>Steamed bean pudding made with blended beans, peppers, and spices, a nutritious Nigerian classic.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-moimoi" value="Chicken"> Chicken</label><label><input type="checkbox" name="protein-moimoi" value="Beef"> Beef</label><label><input type="checkbox" name="protein-moimoi" value="Fish"> Fish</label><label><input type="checkbox" name="protein-moimoi" value="Shrimp"> Shrimp</label><label><input type="checkbox" name="protein-moimoi" value="Turkey"> Turkey</label><label><input type="checkbox" name="protein-moimoi" value="Goat Meat"> Goat Meat</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Moi Moi', 1500, 'moimoi')">Order via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="chinchin.jpg" alt="Chin Chin"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header"><h3>Chin Chin</h3><div class="price">₦2,000</div></div>
+                        <p>Crispy, sweet Nigerian snack perfect for parties, dessert, or anytime cravings.</p>
+                        <div class="protein-selection"><label><strong>Select Protein:</strong></label><div class="protein-options"><label><input type="checkbox" name="protein-chinchin" value="None"> No Protein</label></div></div>
+                        <button class="btn btn-order" onclick="orderItem('Chin Chin', 2000, 'chinchin')">Order via WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-title"><h2>About Bola's Kitchen</h2></div>
+            <div class="about-container">
+                <div class="about-image"><img src="amala.jpg" alt="Home-style cooking"></div>
+                <div class="about-content">
+                    <h2>Our Story</h2>
+                    <p>Bola's Kitchen began with a simple passion: creating delicious, home-style meals that bring comfort and joy to every family table. What started as a small home kitchen has grown into a beloved local food brand.</p>
+                    <p>We believe that great food starts with quality ingredients and a whole lot of love. Every dish we prepare is made fresh daily, using traditional recipes passed down through generations.</p>
+                    <div class="values">
+                        <div class="value-item"><i class="fas fa-home"></i><h4>Home-Style Cooking</h4><p>Authentic recipes made with love</p></div>
+                        <div class="value-item"><i class="fas fa-utensils"></i><h4>Tasty Meals</h4><p>Flavorful dishes that satisfy</p></div>
+                        <div class="value-item"><i class="fas fa-leaf"></i><h4>Quality Ingredients</h4><p>Fresh, locally sourced produce</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-title"><h2>Contact Us</h2></div>
+            <div class="contact-container">
+                <div class="contact-info"><div class="contact-icon"><i class="fas fa-phone"></i></div><h3>Phone</h3><a href="tel:+2349075033255">0907 503 3255</a><p>Call us to place your order or for inquiries</p></div>
+                <div class="contact-info"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><h3>WhatsApp</h3><a href="https://wa.me/2349075033255" target="_blank">0907 503 3255</a><p>Fastest way to order. We respond within minutes.</p></div>
+                <div class="contact-info"><div class="contact-icon"><i class="fas fa-clock"></i></div><h3>Hours</h3><p>Monday - Saturday: 9am - 9pm</p><p>Sunday: 11am - 7pm</p></div>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Bola's<span>Kitchen</span></div>
+            <p>Delicious home-style meals cooked with love</p>
+            <div class="copyright">&copy; <span id="currentYear"></span> Bola's Kitchen. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        function orderItem(itemName, price, proteinType) {
+            const checkboxes = document.querySelectorAll(`input[name="protein-${proteinType}"]:checked`);
+            const selectedProteins = Array.from(checkboxes).map(cb => cb.value);
+            let quantity = 1;
+            if (itemName === 'Puff Puff') { quantity = parseInt(document.getElementById('puffpuff-qty').value) || 1; }
+            let message = `Hello Bola's Kitchen, I'd like to order:%0A- Item: ${itemName}%0A- Price: ₦${price.toLocaleString()}%0A`;
+            if (selectedProteins.length > 0) { message += `- Protein: ${selectedProteins.join(', ')}%0A`; }
+            if (itemName === 'Puff Puff') { message += `- Quantity: ${quantity}%0A- Total: ₦${(price * quantity).toLocaleString()}`; }
+            const whatsappUrl = `https://wa.me/2349075033255?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if (navLinks.classList.contains('active')) { icon.classList.remove('fa-bars'); icon.classList.add('fa-times'); }
+                else { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() { navLinks.classList.remove('active'); hamburger.querySelector('i').classList.remove('fa-times'); hamburger.querySelector('i').classList.add('fa-bars'); });
+            });
+            const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('about-image') || entry.target.classList.contains('about-content')) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateX(0)'; }
+                        else if (entry.target.classList.contains('menu-item')) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; }
+                        else if (entry.target.classList.contains('order-container')) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; }
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.about-image, .about-content, .menu-item, .order-container').forEach(el => { observer.observe(el); });
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) { navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)'; navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)'; }
+                else { navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)'; navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)'; }
+            });
+        });
+    </script>
+</body>
+</html>
